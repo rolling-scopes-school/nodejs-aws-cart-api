@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import { CartItem } from '../models';
 
 export function calculateCartTotal(items: CartItem[]): number {

@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 export enum CartStatuses {
   OPEN = 'OPEN',
   STATUS = 'STATUS',
