@@ -1,0 +1,395 @@
+{
+  "version": "36.0.0",
+  "artifacts": {
+    "CartApiStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "CartApiStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "CartApiStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://148761674504/ap-south-1",
+      "properties": {
+        "templateFile": "CartApiStack.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::148761674504:role/cdk-hnb659fds-deploy-role-148761674504-ap-south-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::148761674504:role/cdk-hnb659fds-cfn-exec-role-148761674504-ap-south-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-148761674504-ap-south-1/d73a03e8d72e9350264bcba9e467a260cab0788eac33df37629a38d90d508ae8.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "CartApiStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::148761674504:role/cdk-hnb659fds-lookup-role-148761674504-ap-south-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "CartApiStack.assets"
+      ],
+      "metadata": {
+        "/CartApiStack/CartApiVpc/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpc84BDEB84"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/publicSubnet1/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcpublicSubnet1Subnet1CBD1190"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/publicSubnet1/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcpublicSubnet1RouteTable582826F9"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/publicSubnet1/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcpublicSubnet1RouteTableAssociationBC973D9B"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/publicSubnet1/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcpublicSubnet1DefaultRoute7DCE6ADE"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/publicSubnet1/EIP": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcpublicSubnet1EIPC71F211B"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/publicSubnet1/NATGateway": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcpublicSubnet1NATGateway8A1F731F"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/publicSubnet2/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcpublicSubnet2SubnetA610DF9B"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/publicSubnet2/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcpublicSubnet2RouteTableDA7D63E9"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/publicSubnet2/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcpublicSubnet2RouteTableAssociation121AE8C3"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/publicSubnet2/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcpublicSubnet2DefaultRouteE3F46889"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/privateSubnet1/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcprivateSubnet1SubnetDD69FAF8"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/privateSubnet1/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcprivateSubnet1RouteTable9E698ECD"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/privateSubnet1/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcprivateSubnet1RouteTableAssociation8D0EBC69"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/privateSubnet1/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcprivateSubnet1DefaultRouteF92E3958"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/privateSubnet2/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcprivateSubnet2Subnet98AA7B33"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/privateSubnet2/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcprivateSubnet2RouteTable77FFE92A"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/privateSubnet2/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcprivateSubnet2RouteTableAssociation5C71869D"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/privateSubnet2/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcprivateSubnet2DefaultRouteAB6DEE7C"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/isolatedSubnet1/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcisolatedSubnet1Subnet559074B5"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/isolatedSubnet1/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcisolatedSubnet1RouteTable5731FEED"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/isolatedSubnet1/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcisolatedSubnet1RouteTableAssociation2B53F60F"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/isolatedSubnet2/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcisolatedSubnet2Subnet1D3A0C17"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/isolatedSubnet2/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcisolatedSubnet2RouteTable403C0E8B"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/isolatedSubnet2/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcisolatedSubnet2RouteTableAssociation24AEA5BA"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/IGW": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcIGW44B0033D"
+          }
+        ],
+        "/CartApiStack/CartApiVpc/VPCGW": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiVpcVPCGW32FE157F"
+          }
+        ],
+        "/CartApiStack/DbSecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DbSecurityGroupE9D701AD"
+          }
+        ],
+        "/CartApiStack/DbSecurityGroup/from CartApiStackLambdaSecurityGroupCCCE22D2:5432": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DbSecurityGroupfromCartApiStackLambdaSecurityGroupCCCE22D254323633D3BA"
+          }
+        ],
+        "/CartApiStack/LambdaSecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaSecurityGroup0BD9FC99"
+          }
+        ],
+        "/CartApiStack/CartApiDatabase/SubnetGroup/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiDatabaseSubnetGroupD0A9A764"
+          }
+        ],
+        "/CartApiStack/CartApiDatabase/Secret/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiStackCartApiDatabaseSecret12E43CC73fdaad7efa858a3daf9490cf0a702aeb"
+          }
+        ],
+        "/CartApiStack/CartApiDatabase/Secret/Attachment/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiDatabaseSecretAttachmentA6D0538C"
+          }
+        ],
+        "/CartApiStack/CartApiDatabase/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiDatabase7E65066D"
+          }
+        ],
+        "/CartApiStack/CartApiLambda/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiLambdaServiceRole3A94778E"
+          }
+        ],
+        "/CartApiStack/CartApiLambda/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiLambdaServiceRoleDefaultPolicy98FA1713"
+          }
+        ],
+        "/CartApiStack/CartApiLambda/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiLambda8E3D9C7E"
+          }
+        ],
+        "/CartApiStack/CartApi/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApi5565E8DE"
+          }
+        ],
+        "/CartApiStack/CartApi/CloudWatchRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiCloudWatchRoleC1B639F1"
+          }
+        ],
+        "/CartApiStack/CartApi/Account": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiAccount9B9B28BF"
+          }
+        ],
+        "/CartApiStack/CartApi/Deployment/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiDeploymentCFC182CA166eb602da185cf648bcb27e01b1c36b"
+          }
+        ],
+        "/CartApiStack/CartApi/DeploymentStage.prod/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiDeploymentStageprod9CE99744"
+          }
+        ],
+        "/CartApiStack/CartApi/Endpoint": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiEndpoint55A3DDB8"
+          }
+        ],
+        "/CartApiStack/CartApi/Default/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiOPTIONS429EF097"
+          }
+        ],
+        "/CartApiStack/CartApi/Default/ANY/ApiPermission.CartApiStackCartApiC0F932A1.ANY..": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiANYApiPermissionCartApiStackCartApiC0F932A1ANY3A527E68"
+          }
+        ],
+        "/CartApiStack/CartApi/Default/ANY/ApiPermission.Test.CartApiStackCartApiC0F932A1.ANY..": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiANYApiPermissionTestCartApiStackCartApiC0F932A1ANYE123CE32"
+          }
+        ],
+        "/CartApiStack/CartApi/Default/ANY/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiANYD76896CD"
+          }
+        ],
+        "/CartApiStack/CartApi/Default/{proxy+}/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiproxy61A35E30"
+          }
+        ],
+        "/CartApiStack/CartApi/Default/{proxy+}/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiproxyOPTIONS173999F0"
+          }
+        ],
+        "/CartApiStack/CartApi/Default/{proxy+}/ANY/ApiPermission.CartApiStackCartApiC0F932A1.ANY..{proxy+}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiproxyANYApiPermissionCartApiStackCartApiC0F932A1ANYproxyB681E23B"
+          }
+        ],
+        "/CartApiStack/CartApi/Default/{proxy+}/ANY/ApiPermission.Test.CartApiStackCartApiC0F932A1.ANY..{proxy+}": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiproxyANYApiPermissionTestCartApiStackCartApiC0F932A1ANYproxyFFAA1D69"
+          }
+        ],
+        "/CartApiStack/CartApi/Default/{proxy+}/ANY/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CartApiproxyANY7EE76E68"
+          }
+        ],
+        "/CartApiStack/ApiEndpoint": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiEndpoint"
+          }
+        ],
+        "/CartApiStack/DatabaseEndpoint": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DatabaseEndpoint"
+          }
+        ],
+        "/CartApiStack/DatabaseSecretArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DatabaseSecretArn"
+          }
+        ],
+        "/CartApiStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/CartApiStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/CartApiStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "CartApiStack"
+    },
+    "Tree": {
+      "type": "cdk:tree",
+      "properties": {
+        "file": "tree.json"
+      }
+    }
+  }
+}

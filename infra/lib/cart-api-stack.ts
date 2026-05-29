@@ -113,8 +113,24 @@ export class CartApiStack extends cdk.Stack {
           '@nestjs/websockets/socket-module',
           'class-transformer',
           'class-validator',
+          'pg-native',
+          // TypeORM optional drivers not needed for PostgreSQL
+          'expo-sqlite',
+          'better-sqlite3',
+          'sqlite3',
+          'mysql',
+          'mysql2',
+          'oracledb',
+          'mssql',
+          'mongodb',
+          'sql.js',
+          'react-native-sqlite-storage',
+          '@sap/hana-client',
+          'hdb-pool',
+          'typeorm-aurora-data-api-driver',
+          '@google-cloud/spanner',
+          'ioredis',
         ],
-        nodeModules: ['pg', 'pg-native'],
       },
     });
 
@@ -154,14 +170,12 @@ export class CartApiStack extends cdk.Stack {
       proxy: true,
     });
 
-    // Add a proxy resource to handle all routes
-    const proxyResource = api.root.addProxy({
-      defaultIntegration: lambdaIntegration,
-      anyMethod: true,
-    });
-
-    // Also handle the root path
+    // Handle root path
     api.root.addMethod('ANY', lambdaIntegration);
+
+    // Add a proxy resource to handle all sub-paths
+    const proxyResource = api.root.addResource('{proxy+}');
+    proxyResource.addMethod('ANY', lambdaIntegration);
 
     // Outputs
     new cdk.CfnOutput(this, 'ApiEndpoint', {
