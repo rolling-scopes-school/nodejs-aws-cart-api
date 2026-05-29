@@ -1,4 +1,4 @@
-import { CartItem } from '../models';
+import { CartItem } from '../services';
 
 export function calculateCartTotal(items: CartItem[]): number {
   return items.length
