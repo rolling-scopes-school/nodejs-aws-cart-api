@@ -1,0 +1,10 @@
+.git
+node_modules
+.git/**
+node_modules/**
+.env.local
+.env.*.local
+dist
+cdk.out
+*.log
+.DS_Store

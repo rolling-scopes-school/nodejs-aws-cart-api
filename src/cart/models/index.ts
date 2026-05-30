@@ -11,8 +11,12 @@ export type Product = {
 };
 
 export type CartItem = {
-  product: Product;
+  cartId: string;
+  productId: string;
+  product?: Product;
   count: number;
+  createdAt: Date;
+  updatedAt: Date;
 };
 
 export type Cart = {

@@ -7,11 +7,11 @@ import {
   HttpStatus,
   Body,
   HttpCode,
+  UnauthorizedException,
 } from '@nestjs/common';
 import {
   LocalAuthGuard,
   AuthService,
-  // JwtAuthGuard,
   BasicAuthGuard,
 } from './auth';
 import { User } from './users';
@@ -31,7 +31,6 @@ export class AppController {
 
   @Post('api/auth/register')
   @HttpCode(HttpStatus.CREATED)
-  // TODO ADD validation
   register(@Body() body: User) {
     return this.authService.register(body);
   }
@@ -40,7 +39,7 @@ export class AppController {
   @HttpCode(200)
   @Post('api/auth/login')
   async login(@Request() req: AppRequest) {
-    const token = this.authService.login(req.user, 'basic');
+    const token = this.authService.login(req.user as User, 'basic');
 
     return token;
   }
@@ -48,6 +47,9 @@ export class AppController {
   @UseGuards(BasicAuthGuard)
   @Get('api/profile')
   async getProfile(@Request() req: AppRequest) {
+    if (!req.user) {
+    throw new UnauthorizedException('User profile not found');
+  }
     return {
       user: req.user,
     };
