@@ -1,9 +1,15 @@
 {
+<<<<<<< HEAD
   "app": "npx ts-node --prefer-ts-exts bin/cdk.ts",
   "watch": {
     "include": [
       "**"
     ],
+=======
+  "app": "npx ts-node bin/cart-api-infra.ts",
+  "watch": {
+    "include": ["**"],
+>>>>>>> e8346d9df51fac50b46137e8fd3b23b0c172c07a
     "exclude": [
       "README.md",
       "cdk*.json",
@@ -11,12 +17,16 @@
       "**/*.js",
       "tsconfig.json",
       "package*.json",
+<<<<<<< HEAD
       "yarn.lock",
+=======
+>>>>>>> e8346d9df51fac50b46137e8fd3b23b0c172c07a
       "node_modules",
       "test"
     ]
   },
   "context": {
+<<<<<<< HEAD
     "@aws-cdk-containers/ecs-service-extensions:enableDefaultLogDriver": true,
     "@aws-cdk/aws-apigateway:authorizerChangeDeploymentLogicalId": true,
     "@aws-cdk/aws-apigateway:disableCloudWatchRole": true,
@@ -103,5 +113,23 @@
     "@aws-cdk/custom-resources:logApiResponseDataPropertyTrueDefault": false,
     "@aws-cdk/customresources:installLatestAwsSdkDefault": false,
     "@aws-cdk/s3-notifications:addS3TrustKeyPolicyForSnsSubscriptions": true
+=======
+    "@aws-cdk/aws-lambda:recognizeLayerVersion": true,
+    "@aws-cdk/core:checkSecretUsage": true,
+    "@aws-cdk/core:target-partitions": ["aws", "aws-cn"],
+    "@aws-cdk-containers/ecs-service-extensions:enableDefaultLogDriver": true,
+    "@aws-cdk/aws-ec2:uniqueImdsv2TemplateName": true,
+    "@aws-cdk/aws-ecs:arnFormatIncludesClusterName": true,
+    "@aws-cdk/aws-apigateway:usagePlanKeyOrderInsensitiveId": true,
+    "@aws-cdk/core:stackRelativeExports": true,
+    "@aws-cdk/aws-rds:lowercaseDbIdentifier": true,
+    "@aws-cdk/aws-lambda:recognizeVersionProps": true,
+    "@aws-cdk/aws-cloudfront:defaultSecurityPolicyTLSv1.2_2021": true,
+    "@aws-cdk/core:validateSnapshotRemovalPolicy": true,
+    "@aws-cdk/aws-codepipeline:crossAccountKeyAliasStackSafeResourceName": true,
+    "@aws-cdk/aws-s3:createDefaultLoggingPolicy": true,
+    "@aws-cdk/aws-sns-subscriptions:restrictSqsDescryption": true,
+    "@aws-cdk/core:includePrefixInUniqueNameGeneration": true
+>>>>>>> e8346d9df51fac50b46137e8fd3b23b0c172c07a
   }
 }
