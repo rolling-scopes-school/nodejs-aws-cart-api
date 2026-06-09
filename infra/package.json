@@ -1,0 +1,50 @@
+{
+<<<<<<< HEAD
+  "name": "cdk",
+  "version": "0.1.0",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "test": "jest",
+    "cdk": "cdk"
+  },
+  "devDependencies": {
+    "@types/jest": "^30",
+    "@types/node": "^24.12.4",
+    "aws-cdk": "2.1126.0",
+    "esbuild": "^0.28.0",
+    "jest": "^30",
+    "ts-jest": "^29",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.9.3"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.257.0",
+    "constructs": "^10.6.0"
+=======
+  "name": "cart-api-infra",
+  "version": "1.0.0",
+  "bin": {
+    "cart-api-infra": "bin/cart-api-infra.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "cdk": "cdk",
+    "deploy": "cdk deploy --all",
+    "destroy": "cdk destroy --all"
+  },
+  "devDependencies": {
+    "@types/node": "20.x",
+    "aws-cdk": "2.150.0",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.4.0"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "2.150.0",
+    "constructs": "^10.0.0",
+    "esbuild": "^0.21.0",
+    "source-map-support": "^0.5.21"
+>>>>>>> e8346d9df51fac50b46137e8fd3b23b0c172c07a
+  }
+}

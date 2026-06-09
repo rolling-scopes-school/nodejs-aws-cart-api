@@ -4,68 +4,65 @@ import {
   Delete,
   Put,
   Body,
-  Req,
-  UseGuards,
   HttpStatus,
   HttpCode,
   BadRequestException,
+  Inject,
 } from '@nestjs/common';
-import { BasicAuthGuard } from '../auth';
-import { Order, OrderService } from '../order';
-import { AppRequest, getUserIdFromRequest } from '../shared';
+import { Order } from '../order/models';
+import { OrderService } from '../order/services/order.service';
 import { calculateCartTotal } from './models-rules';
-import { CartService } from './services';
-import { CartItem } from './models';
-import { CreateOrderDto, PutCartPayload } from 'src/order/type';
+import { CartService } from './services/cart.service';
+import { CreateOrderDto, PutCartPayload } from '../order/type';
+import { CartItemEntity } from './entities/cart-item.entity';
 
 @Controller('api/profile/cart')
 export class CartController {
-  constructor(
-    private cartService: CartService,
-    private orderService: OrderService,
-  ) {}
+  @Inject(CartService)
+  private readonly cartService: CartService;
 
-  // @UseGuards(JwtAuthGuard)
-  @UseGuards(BasicAuthGuard)
+  @Inject(OrderService)
+  private readonly orderService: OrderService;
+
+  private getTestUserId(): string {
+    return 'test-user';
+  }
+
   @Get()
-  findUserCart(@Req() req: AppRequest): CartItem[] {
-    const cart = this.cartService.findOrCreateByUserId(
-      getUserIdFromRequest(req),
+  async findUserCart(): Promise<CartItemEntity[]> {
+    const cart = await this.cartService.findOrCreateByUserId(
+      this.getTestUserId(),
     );
 
     return cart.items;
   }
 
-  // @UseGuards(JwtAuthGuard)
-  @UseGuards(BasicAuthGuard)
   @Put()
-  updateUserCart(
-    @Req() req: AppRequest,
+  async updateUserCart(
     @Body() body: PutCartPayload,
-  ): CartItem[] {
-    // TODO: validate body payload...
-    const cart = this.cartService.updateByUserId(
-      getUserIdFromRequest(req),
+  ): Promise<CartItemEntity[]> {
+    const cart = await this.cartService.updateByUserId(
+      this.getTestUserId(),
       body,
     );
 
     return cart.items;
   }
 
-  // @UseGuards(JwtAuthGuard)
-  @UseGuards(BasicAuthGuard)
   @Delete()
   @HttpCode(HttpStatus.OK)
-  clearUserCart(@Req() req: AppRequest) {
-    this.cartService.removeByUserId(getUserIdFromRequest(req));
+  async clearUserCart() {
+    await this.cartService.removeByUserId(this.getTestUserId());
+
+    return {
+      message: 'Cart cleared',
+    };
   }
 
-  // @UseGuards(JwtAuthGuard)
-  @UseGuards(BasicAuthGuard)
   @Put('order')
-  checkout(@Req() req: AppRequest, @Body() body: CreateOrderDto) {
-    const userId = getUserIdFromRequest(req);
-    const cart = this.cartService.findByUserId(userId);
+  async checkout(@Body() body: CreateOrderDto) {
+    const userId = this.getTestUserId();
+    const cart = await this.cartService.findByUserId(userId);
 
     if (!(cart && cart.items.length)) {
       throw new BadRequestException('Cart is empty');
@@ -73,24 +70,25 @@ export class CartController {
 
     const { id: cartId, items } = cart;
     const total = calculateCartTotal(items);
+
     const order = this.orderService.create({
       userId,
       cartId,
-      items: items.map(({ product, count }) => ({
-        productId: product.id,
+      items: items.map(({ product_id, count }) => ({
+        productId: product_id,
         count,
       })),
       address: body.address,
       total,
     });
-    this.cartService.removeByUserId(userId);
+
+    await this.cartService.removeByUserId(userId);
 
     return {
       order,
     };
   }
 
-  @UseGuards(BasicAuthGuard)
   @Get('order')
   getOrder(): Order[] {
     return this.orderService.getAll();

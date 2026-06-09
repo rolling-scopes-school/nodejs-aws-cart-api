@@ -1,7 +1,6 @@
-export enum CartStatuses {
-  OPEN = 'OPEN',
-  STATUS = 'STATUS',
-}
+import { CartStatuses } from '../entities/cart.entity';
+
+export { CartStatuses } from '../entities/cart.entity';
 
 export type Product = {
   id: string;
@@ -18,8 +17,8 @@ export type CartItem = {
 export type Cart = {
   id: string;
   user_id: string;
-  created_at: number;
-  updated_at: number;
+  created_at: Date;
+  updated_at: Date;
   status: CartStatuses;
   items: CartItem[];
 };

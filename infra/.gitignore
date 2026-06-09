@@ -1,0 +1,12 @@
+<<<<<<< HEAD
+*.js
+!jest.config.js
+*.d.ts
+node_modules
+
+# CDK asset staging directory
+.cdk.staging
+cdk.out
+=======
+node_modules/
+>>>>>>> e8346d9df51fac50b46137e8fd3b23b0c172c07a
