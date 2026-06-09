@@ -1,16 +1,18 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { ConfigModule } from '@nestjs/config';
-
 import { OrderModule } from '../order/order.module';
-import { CartEntity, CartItemEntity } from './entities';
-
 import { CartController } from './cart.controller';
-import { CartService, ProductCatalogService } from './services';
+import { CartService } from './services/cart.service';
+import { CartEntity } from './entities/cart.entity';
+import { CartItemEntity } from './entities/cart-item.entity';
 
 @Module({
-  imports: [ConfigModule, OrderModule, TypeOrmModule.forFeature([CartEntity, CartItemEntity])],
-  providers: [CartService, ProductCatalogService],
+  imports: [
+    OrderModule,
+    TypeOrmModule.forFeature([CartEntity, CartItemEntity]),
+  ],
   controllers: [CartController],
+  providers: [CartService],
+  exports: [CartService],
 })
 export class CartModule {}

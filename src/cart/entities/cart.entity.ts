@@ -1,14 +1,14 @@
 import {
-  Column,
   Entity,
-  OneToMany,
   PrimaryGeneratedColumn,
+  Column,
+  OneToMany,
   CreateDateColumn,
   UpdateDateColumn,
 } from 'typeorm';
 import { CartItemEntity } from './cart-item.entity';
 
-export enum CartStatus {
+export enum CartStatuses {
   OPEN = 'OPEN',
   ORDERED = 'ORDERED',
 }
@@ -18,26 +18,25 @@ export class CartEntity {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column({ name: 'user_id', type: 'varchar', nullable: false, unique: true })
+  @Column({ type: 'varchar', nullable: false })
   user_id: string;
 
   @Column({
     type: 'enum',
-    enum: CartStatus,
-    default: CartStatus.OPEN,
-    nullable: false,
+    enum: CartStatuses,
+    default: CartStatuses.OPEN,
   })
-  status: CartStatus;
+  status: CartStatuses;
+
+  @CreateDateColumn()
+  created_at: Date;
+
+  @UpdateDateColumn()
+  updated_at: Date;
 
   @OneToMany(() => CartItemEntity, (item) => item.cart, {
     cascade: true,
     eager: true,
   })
   items: CartItemEntity[];
-
-  @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
-  created_at: Date;
-
-  @UpdateDateColumn({ name: 'updated_at', type: 'timestamptz' })
-  updated_at: Date;
 }

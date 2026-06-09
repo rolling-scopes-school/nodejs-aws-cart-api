@@ -6,23 +6,6 @@
 npm install
 ```
 
-## Environment variables
-
-Copy `env.example` to `.env` and set values for your environment.
-
-For DB-backed cart functionality, these variables are required:
-
-- `DB_HOST`
-- `DB_PORT`
-- `DB_USER`
-- `DB_PASSWORD`
-- `DB_NAME`
-- `DB_SSL`
-- `DB_SYNC`
-- `PRODUCT_SERVICE_URL`
-
-For AWS Lambda deployment, the app exposes serverless handler in `src/lambda.ts`.
-
 
 
 ## Running the app
